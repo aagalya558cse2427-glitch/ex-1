@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Personal Portfolio</title>
+
+  <style>
+    /* =========================
+       GLOBAL STYLES
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* =========================
+       HEADER / NAVIGATION
+    ========================= */
+
+    header {
+      background: #172554;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px 5%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #60a5fa;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================= */
+
+    .hero {
+      max-width: 1100px;
+      min-height: 85vh;
+      margin: auto;
+      padding: 70px 5%;
+
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+      color: #172554;
+      margin-bottom: 15px;
+    }
+
+    .hero-content h1 span {
+      color: #2563eb;
+    }
+
+    .hero-content h2 {
+      font-size: 1.4rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      max-width: 600px;
+      color: #475569;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #172554;
+      transform: translateY(-2px);
+    }
+
+    /* Profile image placeholder */
+
+    .profile {
+      width: 280px;
+      height: 280px;
+      margin: auto;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: #dbeafe;
+      border: 8px solid white;
+      border-radius: 50%;
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+      font-size: 5rem;
+    }
+
+    /* =========================
+       COMMON SECTION STYLES
+    ========================= */
+
+    section {
+      padding: 80px 5%;
+    }
+
+    .section-container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      color: #172554;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #64748b;
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      color: #475569;
+    }
+
+    .about-content p {
+      margin-bottom: 15px;
+    }
+
+    /* =========================
+       SKILLS
+    ========================= */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 10px;
+
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .skill-card h3 {
+      color: #172554;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects {
+      background: white;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-image {
+      height: 180px;
+      background: linear-gradient(
+        135deg,
+        #2563eb,
+        #60a5fa
+      );
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      color: white;
+      font-size: 3rem;
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      color: #172554;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .project-link {
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact {
+      background: #172554;
+      color: white;
+    }
+
+    .contact .section-title h2 {
+      color: white;
+    }
+
+    .contact .section-title p {
+      color: #cbd5e1;
+    }
+
+    .contact-grid {
+      max-width: 800px;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      padding: 25px;
+      text-align: center;
+
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .contact-card .icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .contact-card a {
+      color: #bfdbfe;
+      word-break: break-word;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 5%;
+      font-size: 0.9rem;
+    }
+
+    /* =========================
+       TABLET
+    ========================= */
+
+    @media (max-width: 900px) {
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 70px 5%;
+      }
+
+      .profile {
+        width: 210px;
+        height: 210px;
+        font-size: 4rem;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .skills-grid,
+      .project-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content h1 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header>
+
+    <nav>
+
+      <div class="logo">
+        My<span>Portfolio</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+
+  </header>
+
+
+  <!-- ================= HERO ================= -->
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <h2>Hello, I'm</h2>
+
+        <h1>
+          Your <span>Name</span>
+        </h1>
+
+        <h2>
+          Web Developer & Designer
+        </h2>
+
+        <p>
+          I am a passionate developer who enjoys creating
+          responsive, user-friendly and visually appealing
+          websites using modern web technologies.
+        </p>
+
+        <a href="#contact" class="btn">
+          Contact Me
+        </a>
+
+      </div>
+
+
+      <div class="profile">
+        👨‍💻
+      </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about" id="about">
+
+      <div class="section-container">
+
+        <div class="section-title">
+
+          <h2>About Me</h2>
+
+          <p>
+            Get to know me
+          </p>
+
+        </div>
+
+        <div class="about-content">
+
+          <p>
+            I am a dedicated web developer interested in
+            designing and developing modern websites.
+          </p>
+
+          <p>
+            I enjoy solving problems, learning new technologies
+            and turning creative ideas into functional digital
+            experiences.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SKILLS ================= -->
+
+    <section id="skills">
+
+      <div class="section-container">
+
+        <div class="section-title">
+
+          <h2>My Skills</h2>
+
+          <p>
+            Technologies and abilities I work with
+          </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>
+              Semantic and well-structured webpages.
+            </p>
+          </div>
+
+
+          <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>
+              Responsive layouts, animations and styling.
+            </p>
+          </div>
+
+
+          <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>
+              Interactive and dynamic web experiences.
+            </p>
+          </div>
+
+
+          <div class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Responsive Design</h3>
+            <p>
+              Websites that work across all screen sizes.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= PROJECTS ================= -->
+
+    <section class="projects" id="projects">
+
+      <div class="section-container">
+
+        <div class="section-title">
+
+          <h2>My Projects</h2>
+
+          <p>
+            A few examples of my work
+          </p>
+
+        </div>
+
+
+        <div class="project-grid">
+
+          <article class="project-card">
+
+            <div class="project-image">
+              🌐
+            </div>
+
+            <div class="project-content">
+
+              <h3>Portfolio Website</h3>
+
+              <p>
+                A responsive personal portfolio website
+                created using HTML and CSS.
+              </p>
+
+              <a href="#" class="project-link">
+                View Project →
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <article class="project-card">
+
+            <div class="project-image">
+              ☕
+            </div>
+
+            <div class="project-content">
+
+              <h3>Coffee Shop</h3>
+
+              <p>
+                A modern landing page for a coffee shop
+                with a responsive layout.
+              </p>
+
+              <a href="#" class="project-link">
+                View Project →
+              </a>
+
+            </div>
+
+          </article>
+
+
+          <article class="project-card">
+
+            <div class="project-image">
+              🛒
+            </div>
+
+            <div class="project-content">
+
+              <h3>Product Page</h3>
+
+              <p>
+                A clean product showcase page designed
+                for different screen sizes.
+              </p>
+
+              <a href="#" class="project-link">
+                View Project →
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
+
+      <div class="section-container">
+
+        <div class="section-title">
+
+          <h2>Contact Me</h2>
+
+          <p>
+            Feel free to get in touch
+          </p>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+          <div class="contact-card">
+
+            <div class="icon">📧</div>
+
+            <h3>Email</h3>
+
+            <a href="mailto:yourname@example.com">
+              yourname@example.com
+            </a>
+
+          </div>
+
+
+          <div class="contact-card">
+
+            <div class="icon">📱</div>
+
+            <h3>Phone</h3>
+
+            <a href="tel:+1234567890">
+              +1 234 567 890
+            </a>
+
+          </div>
+
+
+          <div class="contact-card">
+
+            <div class="icon">📍</div>
+
+            <h3>Location</h3>
+
+            <span>Chennai, India</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <p>
+      © 2026 Your Name. All Rights Reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
+
